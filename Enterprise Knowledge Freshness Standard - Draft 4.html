@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise Knowledge Freshness Standard</title>
+<style>
+:root{--navy:#0b1f3a;--ink:#1d2433;--muted:#5b6475;--rule:#d9dee7;--accent:#9cc42a;--blue:#2f6db5;--blue-soft:#eef4fb;--ph:#fff3b0}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:var(--ink);font:15px/1.6 "Inter","Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}
+.page{max-width:860px;margin:32px auto;background:#fff;padding:44px 56px;box-shadow:0 1px 3px rgba(11,31,58,.08),0 8px 24px rgba(11,31,58,.06);border-top:6px solid var(--navy)}
+h1{font-size:26px;line-height:1.2;color:var(--navy);margin:0 0 12px}
+h2{font-size:18px;color:var(--navy);margin:30px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--accent)}
+h3{font-size:16px;color:var(--navy);margin:22px 0 8px}
+p{margin:0 0 10px} ul,ol{margin:0 0 12px;padding-left:22px} li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:8px 10px;vertical-align:top}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:0 0 14px;background:var(--blue-soft);border-left:4px solid var(--blue);padding:10px 16px}
+blockquote p:last-child{margin:0}
+hr{border:0;border-top:1px solid var(--rule);margin:24px 0}
+a{color:var(--blue);word-break:break-word}
+code{background:#f0f2f5;padding:1px 4px;border-radius:3px;font-size:13px}
+.meta{font-size:13.5px;color:var(--muted)}
+a.rl{font-weight:600;text-decoration:none} a.rl:hover{text-decoration:underline}
+a.rl .p{display:none}
+a.rl[href^="LINK-"] .t{display:none}
+a.rl[href^="LINK-"] .p{display:inline;background:var(--ph);color:var(--ink);font-weight:400;padding:0 3px;border-radius:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.changelog{font-size:13px;color:var(--muted)}
+@media (max-width:700px){.page{padding:26px 18px;margin:0}table{font-size:13px}}
+@media print{body{background:#fff;font-size:10.5pt}.page{box-shadow:none;margin:0;padding:0;max-width:none;border-top:none}
+ th{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2,h3{break-after:avoid}tr{break-inside:avoid}@page{size:letter;margin:0.7in}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Enterprise Knowledge Freshness Standard</h1>
+<p class="meta"><strong>Author:</strong> Deborah S. Shifflett · <strong>Date:</strong> December 2026<br />
+<strong>Classification:</strong> Booz Allen Hamilton Internal</p>
+<hr />
+<h2>1. Purpose</h2>
+<p>AI agents act on whatever knowledge they are given. When a person reads an outdated procedure, they often notice something is off. An agent usually doesn't: it carries out the old procedure confidently, quickly and repeatedly. Stale knowledge becomes incorrect actions at machine speed.</p>
+<p>CIO 2028 commits to "enterprise memory and trusted knowledge capabilities that provide AI and employees with timely, accurate, and contextual information" (p. 11). This standard sets out how knowledge sources used by agents are kept timely and accurate: who owns them, how often they are reviewed, and what happens when a review is missed.</p>
+<h2>2. Scope</h2>
+<p>This standard applies to any knowledge source an agent at registration Level 2 or 3 retrieves from or relies on: knowledge base articles, procedures and runbooks, policies, reference data, service catalogs, templates and FAQs. It is recommended, not required, for content used only by Level 1 personal assistants.</p>
+<h2>3. Principles</h2>
+<ul>
+<li><strong>Every source has an owner.</strong> No owner, no use by agents.</li>
+<li><strong>Review cycles match how fast the content changes.</strong> Volatile content is reviewed often or expires on its own; stable content less often.</li>
+<li><strong>Events trigger reviews, not just the calendar.</strong> A system change or an agent error traced to content prompts an immediate review.</li>
+<li><strong>Expired means excluded.</strong> Content past its review date is flagged, and after a short grace period it is removed from what agents can use until it is reviewed.</li>
+<li><strong>Provenance is visible.</strong> Agents and people can see where content came from and when it was last confirmed.</li>
+</ul>
+<h2>4. Review cycles by content type</h2>
+<table>
+<thead>
+<tr>
+<th>Content type</th>
+<th>Examples</th>
+<th>Review cycle</th>
+<th>Also review when…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live operational information</strong></td>
+<td>Known issues, outage notices, temporary workarounds</td>
+<td>Expires automatically after <em>[7–14 days]</em> unless renewed</td>
+<td>The issue is resolved</td>
+</tr>
+<tr>
+<td><strong>Procedures and runbooks</strong></td>
+<td>Password reset steps, access request procedures, incident playbooks</td>
+<td>Every 6 months</td>
+<td>The underlying system, tool or process changes</td>
+</tr>
+<tr>
+<td><strong>Knowledge base articles</strong></td>
+<td>How-to articles, troubleshooting guides, FAQs</td>
+<td>Every 6–12 months, based on use</td>
+<td>An agent error or user complaint is traced to the article</td>
+</tr>
+<tr>
+<td><strong>Policies and standards</strong></td>
+<td>Acceptable use, security policies, the Registry Model</td>
+<td>Every 12 months</td>
+<td>The policy is revised, or a regulation or contract requirement changes</td>
+</tr>
+<tr>
+<td><strong>Reference data</strong></td>
+<td>Org structure, contact lists, application inventory, service catalog</td>
+<td>Synchronized automatically from the system of record (daily or on change)</td>
+<td>The sync fails</td>
+</tr>
+<tr>
+<td><strong>Project and program content</strong></td>
+<td>Project plans, decisions, status reports</td>
+<td>Expires at project close unless reclassified</td>
+<td>The project changes scope or closes</td>
+</tr>
+<tr>
+<td><strong>Templates and forms</strong></td>
+<td>Request forms, document templates</td>
+<td>Every 12 months</td>
+<td>The process they support changes</td>
+</tr>
+</tbody>
+</table>
+<p>Cycles in brackets are placeholders to confirm with content owners.</p>
+<h2>5. Required information for each source</h2>
+<p>Each knowledge source an agent uses carries six pieces of information, ideally as fields in the knowledge platform:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Owner</strong></td>
+<td>The person accountable for accuracy</td>
+</tr>
+<tr>
+<td><strong>Last reviewed</strong></td>
+<td>When the owner last confirmed it</td>
+</tr>
+<tr>
+<td><strong>Next review due</strong></td>
+<td>Set automatically from the content type</td>
+</tr>
+<tr>
+<td><strong>Source of truth</strong></td>
+<td>Where the authoritative version lives, if this is a copy</td>
+</tr>
+<tr>
+<td><strong>Sensitivity</strong></td>
+<td>Classification, so agents only use what they're permitted to</td>
+</tr>
+<tr>
+<td><strong>Agents using it</strong></td>
+<td>Registry IDs of the agents that rely on it, so owners know the impact of a change</td>
+</tr>
+</tbody>
+</table>
+<h2>6. What happens when a review is missed</h2>
+<table>
+<thead>
+<tr>
+<th>Timing</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 days before due</td>
+<td>Owner reminded</td>
+</tr>
+<tr>
+<td>On the due date</td>
+<td>Content flagged as overdue; Agent Owners of affected agents notified</td>
+</tr>
+<tr>
+<td><em>[14 days]</em> after due</td>
+<td>Content excluded from agent use until reviewed; Agent Owners notified</td>
+</tr>
+<tr>
+<td>Owner has left or changed roles</td>
+<td>Content suspended for agent use until a new owner is named</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Unscheduled review triggers</h2>
+<p>Review a source immediately when:</p>
+<ul>
+<li>An agent error, escalation or user complaint is traced to it</li>
+<li>The system, process or policy it describes changes</li>
+<li>Two sources give conflicting answers to the same question</li>
+<li>An agent or supervisor flags it as possibly outdated</li>
+</ul>
+<h2>8. Roles</h2>
+<ul>
+<li><strong>Content owner:</strong> keeps the source accurate and reviews it on schedule.</li>
+<li><strong>Agent Owner:</strong> confirms that every source their agent relies on has an owner and is in date; acts when a source is excluded.</li>
+<li><strong>Agent Supervisor:</strong> flags content that seems wrong or outdated when handling exceptions.</li>
+<li><strong>Knowledge management lead:</strong> maintains this standard, the content types and the reporting.</li>
+<li><strong>Platform team:</strong> automates reminders, flags, exclusion and synchronization.</li>
+</ul>
+<h2>9. Measures</h2>
+<p>These feed the Digital Labor Scorecard:</p>
+<ul>
+<li><strong>Share of agent-used sources within their review date</strong> (target <em>[95%]</em>)</li>
+<li><strong>Share of agent-used sources with a named, active owner</strong> (target 100%)</li>
+<li><strong>Agent errors traced to stale or conflicting content</strong>, per month</li>
+<li><strong>Average days overdue</strong> for content past its review date</li>
+</ul>
+<h2>10. Automating it</h2>
+<p>Most of this standard can run without manual tracking:</p>
+<ul>
+<li>Review dates are set automatically from the content type when content is published.</li>
+<li>The knowledge platform sends reminders and flags overdue content.</li>
+<li>Overdue content is automatically excluded from the sources agents can search after the grace period.</li>
+<li>Reference data is synchronized from systems of record rather than copied.</li>
+<li>The "agents using it" field is filled in from agent retrieval logs, keyed by Registry ID.</li>
+</ul>
+<h2>11. Getting started in the pilot</h2>
+<ol>
+<li>List every knowledge source the first IT operations agents will use.</li>
+<li>Assign an owner and content type to each.</li>
+<li>Review anything older than its cycle before the pilot begins.</li>
+<li>Turn on reminders and overdue flags; add exclusion once the process is working.</li>
+<li>Track errors traced to content from day one.</li>
+</ol>
+<h2>12. Open questions</h2>
+<ul>
+<li>Which knowledge platform(s) hold the content the pilots will use, and can they store these fields?</li>
+<li>Who is the knowledge management lead for the CIO organization?</li>
+<li>Should review cycles differ by the risk tier of the agents that use the content?</li>
+<li>How should content from outside the CIO organization (for example, HR or legal policies) be handled?</li>
+</ul>
+</div>
+</body>
+</html>
