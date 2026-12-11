@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Labor Scorecard</title>
+<style>
+:root{--navy:#0b1f3a;--ink:#1d2433;--muted:#5b6475;--rule:#d9dee7;--accent:#9cc42a;--blue:#2f6db5;--blue-soft:#eef4fb;--ph:#fff3b0}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:var(--ink);font:15px/1.6 "Inter","Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}
+.page{max-width:860px;margin:32px auto;background:#fff;padding:44px 56px;box-shadow:0 1px 3px rgba(11,31,58,.08),0 8px 24px rgba(11,31,58,.06);border-top:6px solid var(--navy)}
+h1{font-size:26px;line-height:1.2;color:var(--navy);margin:0 0 12px}
+h2{font-size:18px;color:var(--navy);margin:30px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--accent)}
+h3{font-size:16px;color:var(--navy);margin:22px 0 8px}
+p{margin:0 0 10px} ul,ol{margin:0 0 12px;padding-left:22px} li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:8px 10px;vertical-align:top}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:0 0 14px;background:var(--blue-soft);border-left:4px solid var(--blue);padding:10px 16px}
+blockquote p:last-child{margin:0}
+hr{border:0;border-top:1px solid var(--rule);margin:24px 0}
+a{color:var(--blue);word-break:break-word}
+code{background:#f0f2f5;padding:1px 4px;border-radius:3px;font-size:13px}
+.meta{font-size:13.5px;color:var(--muted)}
+a.rl{font-weight:600;text-decoration:none} a.rl:hover{text-decoration:underline}
+a.rl .p{display:none}
+a.rl[href^="LINK-"] .t{display:none}
+a.rl[href^="LINK-"] .p{display:inline;background:var(--ph);color:var(--ink);font-weight:400;padding:0 3px;border-radius:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.changelog{font-size:13px;color:var(--muted)}
+@media (max-width:700px){.page{padding:26px 18px;margin:0}table{font-size:13px}}
+@media print{body{background:#fff;font-size:10.5pt}.page{box-shadow:none;margin:0;padding:0;max-width:none;border-top:none}
+ th{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2,h3{break-after:avoid}tr{break-inside:avoid}@page{size:letter;margin:0.7in}}
+</style>
+</head>
+<body>
+<!--
+  ADDING THE REPOSITORY LINKS: in any text editor, find and replace each token below with the
+  full link (https://...). Replaced tokens display as links; any left in place show as a
+  highlighted [repository link] placeholder.
+      LINK-WIZARD            Digital Labor Baselining Wizard (proof of concept)
+-->
+<div class="page">
+<h1>Digital Labor Scorecard</h1>
+<p class="meta"><strong>Author:</strong> Deborah S. Shifflett · <strong>Date:</strong> December 2026<br />
+<strong>Classification:</strong> Booz Allen Hamilton Internal</p>
+<hr />
+<h2>At a glance</h2>
+<p>CIO 2028 commits to managing digital labor with "defined roles, accountability, performance expectations, and continuous improvement" (p. 4). This scorecard is how we would know whether it's working. It asks three questions, answered by eight headline measures.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Headline measure</th>
+<th>What good looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Is it worth it?</strong></td>
+<td>1. Cost per completed outcome, compared with the old way</td>
+<td>Lower than baseline*</td>
+</tr>
+<tr>
+<td></td>
+<td>2. Cycle time, compared with the old way</td>
+<td>Faster than baseline*</td>
+</tr>
+<tr>
+<td></td>
+<td>3. Capacity freed, and how it was used</td>
+<td>Freed time reported as reused for higher-value work</td>
+</tr>
+<tr>
+<td><strong>Is it safe and reliable?</strong></td>
+<td>4. Human intervention rate</td>
+<td>Falling over time</td>
+</tr>
+<tr>
+<td></td>
+<td>5. Error rate</td>
+<td>Below the pilot's threshold</td>
+</tr>
+<tr>
+<td></td>
+<td>6. Security and policy events</td>
+<td>None unresolved</td>
+</tr>
+<tr>
+<td><strong>Is governance helping?</strong></td>
+<td>7. Time to approve a new agent</td>
+<td>Days, not weeks, for Tier 1</td>
+</tr>
+<tr>
+<td></td>
+<td>8. Registry and identity compliance</td>
+<td>Every agent registered, owned and on the right identity</td>
+</tr>
+</tbody>
+</table>
+<p>*Most baselines don't exist yet. Each pilot builds one before launch (see "Building the baseline"), and every comparison shows the baseline's confidence grade: High, Medium or Low.</p>
+<p><strong>How it's used:</strong> every pilot sets its targets before launch and makes a decision at 90 days.</p>
+<ul>
+<li><strong>Scale</strong> if it's cheaper or faster than baseline, with errors under threshold.</li>
+<li><strong>Fix</strong> if the value is clear but cost or quality is off; run one more 90-day cycle.</li>
+<li><strong>Stop</strong> if it still costs more than baseline after a fix cycle, or nobody uses it. Stopping is a planned outcome, not a failure.</li>
+</ul>
+<h2>Building the baseline</h2>
+<p>Few baselines exist today, so building them is part of every pilot. The <strong>Digital Labor Baselining Wizard</strong> <a class="rl" href="LINK-WIZARD" target="_blank" rel="noopener"><span class="t">open wizard ↗</span><span class="p">[repository link]</span></a> is a single-page proof of concept that walks a team lead through five steps and produces a baseline card:</p>
+<ol>
+<li>Define the work and what counts as one completed outcome.</li>
+<li>Choose a method based on the data available:<ul>
+<li><strong>System data</strong> from reports (High confidence with 6+ months of history; Medium with less)</li>
+<li><strong>Timed sample</strong> of real tasks (Medium with 20 or more; Low with fewer)</li>
+<li><strong>Structured estimate</strong> from the people who do the work (Low)</li>
+</ul>
+</li>
+<li>Enter volume, hands-on time, time from request to done, rework rate and labor rate.</li>
+<li>Review the inputs.</li>
+<li>Get the baseline: cost per outcome, cycle time, error rate, staff hours and FTEs, a confidence grade with how to raise it, a proposed error threshold, and what the agent has to beat.</li>
+</ol>
+<p>The 6–12 months of history is a target, not a requirement. An honest Low-confidence baseline is better than none and can be upgraded as data accumulates. The same wizard includes the <strong>monthly capacity check-in</strong> used for measure 3.</p>
+<p><strong>Digital Labor Baselining Wizard (proof of concept):</strong> <a class="rl" href="LINK-WIZARD" target="_blank" rel="noopener"><span class="t">open wizard ↗</span><span class="p">[repository link]</span></a></p>
+<h2>Setting thresholds</h2>
+<ul>
+<li><strong>The agent owner proposes</strong> each threshold, starting from today's human performance. The default for error rate is "no worse than the human baseline."</li>
+<li><strong>Thresholds tighten with risk tier.</strong> The proof of concept proposes the human baseline for Tiers 1–2, half of it for Tier 3, and a quarter of it for Tier 4. Some errors, such as granting the wrong access, are zero-tolerance at any tier.</li>
+<li><strong>The decision authority for the agent's risk tier approves</strong> the threshold, as set out in the Registry Model's Risk and Decision Authority table. For Tier 1, that's the business owner plus technical and cyber review.</li>
+<li><strong>The governing boards set the default thresholds</strong> for each tier, so pilots don't start from scratch.</li>
+</ul>
+<h2>How the scorecard updates itself</h2>
+<p>No one should compile this by hand. Four steps make it automatic:</p>
+<ol>
+<li><strong>Tag everything with the agent's Registry ID.</strong> The ID goes on the agent's identity, on every call through the AI gateway, on every cloud resource it uses, and on every work record it touches (for example, a service desk ticket or a Jira issue). From then on, each system already records which agent did what.</li>
+<li><strong>Feed existing systems into one data product.</strong> The Registry, AI gateway, work-tracking systems, cloud billing and security tools feed a governed "digital labor" data product, built with the Data &amp; AI group.</li>
+<li><strong>Use history where it exists.</strong> Ideally the "before" numbers come from 6–12 months of existing work records. Where that history isn't available, the Baselining Wizard falls back to a timed sample or a structured estimate (see "Building the baseline").</li>
+<li><strong>Show it as a dashboard with alerts.</strong> Owners are alerted when a measure crosses its threshold, such as a cost spike, a rising error rate or a lapsed review.</li>
+</ol>
+<p>Only three inputs stay manual: how freed capacity was used (the two-minute monthly check-in in the Baselining Wizard), user satisfaction, and labor-rate assumptions.</p>
+<p><strong>Why this matters:</strong> the Registry, agent identity and the gateway (moves 1 and 3 of the paper) aren't just controls. Without them, the value of digital labor can't be measured.</p>
+<h2>Rollout</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Timing</th>
+<th>What's automated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Pilot launch</strong></td>
+<td>First 90 days</td>
+<td>Baselines built with the Baselining Wizard; Registry and work-record data; token cost exported weekly; monthly check-in</td>
+</tr>
+<tr>
+<td><strong>2. Connected</strong></td>
+<td>6–9 months</td>
+<td>All measures flowing automatically; dashboard live</td>
+</tr>
+<tr>
+<td><strong>3. Self-managing</strong></td>
+<td>12–18 months</td>
+<td>Threshold alerts open review tasks; portfolio roll-up feeds a CIO-wide view of business enablement</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Appendix A: Measure definitions</h2>
+<p>Reported per agent, per pilot and for the whole portfolio. Level 3 agents report all measures; Level 2 agents report 1, 4, 5 and 8; Level 1 personal assistants are measured at the platform level only.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Measure</th>
+<th>How it's calculated</th>
+<th>Data source</th>
+<th>Refresh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Cost per completed outcome</td>
+<td>(Token and model cost + licensing + infrastructure + human oversight hours × loaded labor rate) ÷ completed outcomes, compared with baseline</td>
+<td>AI gateway, cloud billing, work-tracking system, finance rates</td>
+<td>Weekly</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cycle time</td>
+<td>Average time from request to completed outcome, compared with baseline</td>
+<td>Work-tracking system</td>
+<td>Weekly</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Capacity freed, and how it was used</td>
+<td>Capacity freed = (baseline hands-on time − current human hands-on time) × volume, calculated automatically. How it was used = shares reported in a two-minute monthly check-in, backed by team signals (backlog, output on the same project, overtime, contractor hours). No accounting codes needed</td>
+<td>Work-tracking system; monthly check-in</td>
+<td>Monthly</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Human intervention rate</td>
+<td>Tasks needing human correction, override or escalation ÷ tasks attempted</td>
+<td>Agent platform logs</td>
+<td>Weekly</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Error rate</td>
+<td>Outcomes reopened, reversed or corrected ÷ outcomes completed</td>
+<td>Work-tracking system; change logs</td>
+<td>Weekly</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Security and policy events</td>
+<td>Actions blocked by the gateway or policy engine, and security events tied to the agent's identity</td>
+<td>Gateway logs; security monitoring</td>
+<td>Daily</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Time to approve a new agent</td>
+<td>Days from registration submitted to approved, by risk tier</td>
+<td>Registry workflow</td>
+<td>Weekly</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Registry and identity compliance</td>
+<td>Share of discovered agents registered with a current owner and review date; Level 3 agents on their own identity; shared or stored credentials found</td>
+<td>Registry; platform inventories; identity system</td>
+<td>Weekly</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Supporting measures</strong> (tracked, not headline): token consumption against budget, volume of work handled, and user satisfaction.</p>
+<h2>Appendix B: Data sources and standards</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Provides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise Agent Registry (CMDB)</td>
+<td>Agent list, owner, tiers, cost center, approval dates</td>
+</tr>
+<tr>
+<td>AI / MCP gateway</td>
+<td>Token use, model, tool calls, blocked actions</td>
+</tr>
+<tr>
+<td>Agent platform logs</td>
+<td>Agent runs, handoffs, human approvals and overrides</td>
+</tr>
+<tr>
+<td>Work-tracking systems (e.g., the IT service desk tool for the 2027 pilots; Jira for engineering work)</td>
+<td>Timestamps, handling time, reopens, which agent was involved</td>
+</tr>
+<tr>
+<td>Baselining Wizard exports</td>
+<td>Baselines with confidence grade; monthly capacity check-in results</td>
+</tr>
+<tr>
+<td>Cloud billing</td>
+<td>Infrastructure and model costs, tagged by Registry ID</td>
+</tr>
+<tr>
+<td>Identity and security systems</td>
+<td>Agent identities, credential findings, security events</td>
+</tr>
+<tr>
+<td>Finance and HR</td>
+<td>Loaded labor rates; owner employment status</td>
+</tr>
+</tbody>
+</table>
+<p>Two open standards reduce the integration work:</p>
+<ul>
+<li><strong>OpenTelemetry GenAI semantic conventions</strong> give agent activity (runs, tool calls, token use) standard names that major monitoring tools already read. They are still marked "in development," so map them through a thin translation layer.</li>
+<li><strong>FinOps FOCUS</strong> standardizes cloud billing data. Version 1.5, planned for ratification around December 2026, is set to add model, token and requester attribution, which would make per-agent cost largely automatic.</li>
+</ul>
+<p><strong>Roles:</strong> Digital Labor organization owns the measures and the 90-day decisions; Data &amp; AI builds and runs the data product; source-system owners provide the feeds and tagging; agent owners keep records current and respond to alerts.</p>
+<h2>Appendix C: Open questions</h2>
+<ul>
+<li>Which work-tracking, monitoring and dashboard tools are in scope, and do they capture these fields today?</li>
+<li>Who sets loaded labor rates, and at what level of detail?</li>
+<li>How long a baseline period suits each type of work?</li>
+<li>Should thresholds differ by risk tier?</li>
+<li>When should business-outcome measures beyond IT operations be added, and how do they connect to a CIO-wide measure of business enablement?</li>
+</ul>
+<h2>References</h2>
+<ul>
+<li>OpenTelemetry, Semantic Conventions for Generative AI. <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">https://opentelemetry.io/docs/specs/semconv/gen-ai/</a></li>
+<li>Dash0, "OpenTelemetry GenAI Semantic Conventions Explained" (September 2026). <a href="https://www.dash0.com/knowledge/opentelemetry-genai-semantic-conventions-explained">https://www.dash0.com/knowledge/opentelemetry-genai-semantic-conventions-explained</a></li>
+<li>FinOps Foundation, FOCUS specification. <a href="https://focus.finops.org/">https://focus.finops.org/</a></li>
+<li>FinOps Foundation, FinOps for AI (FOCUS 1.5 plans). <a href="https://www.finops.org/?p=19266">https://www.finops.org/?p=19266</a></li>
+<li><em>CIO 2028: Transforming IT into an AI-Native Enterprise Engine</em>, Booz Allen Hamilton, 2026 (pp. 4, 7, 9, 18, 19).</li>
+</ul>
+</div>
+</body>
+</html>

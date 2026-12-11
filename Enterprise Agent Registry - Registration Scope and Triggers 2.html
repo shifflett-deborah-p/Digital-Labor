@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise Agent Registry: Registration Scope and Triggers</title>
+<style>
+:root{--navy:#0b1f3a;--ink:#1d2433;--muted:#5b6475;--rule:#d9dee7;--accent:#9cc42a;--blue:#2f6db5;--blue-soft:#eef4fb;--ph:#fff3b0}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:var(--ink);font:15px/1.6 "Inter","Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}
+.page{max-width:860px;margin:32px auto;background:#fff;padding:44px 56px;box-shadow:0 1px 3px rgba(11,31,58,.08),0 8px 24px rgba(11,31,58,.06);border-top:6px solid var(--navy)}
+h1{font-size:26px;line-height:1.2;color:var(--navy);margin:0 0 12px}
+h2{font-size:18px;color:var(--navy);margin:30px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--accent)}
+h3{font-size:16px;color:var(--navy);margin:22px 0 8px}
+p{margin:0 0 10px} ul,ol{margin:0 0 12px;padding-left:22px} li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:8px 10px;vertical-align:top}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:0 0 14px;background:var(--blue-soft);border-left:4px solid var(--blue);padding:10px 16px}
+blockquote p:last-child{margin:0}
+hr{border:0;border-top:1px solid var(--rule);margin:24px 0}
+a{color:var(--blue);word-break:break-word}
+code{background:#f0f2f5;padding:1px 4px;border-radius:3px;font-size:13px}
+.meta{font-size:13.5px;color:var(--muted)}
+a.rl{font-weight:600;text-decoration:none} a.rl:hover{text-decoration:underline}
+a.rl .p{display:none}
+a.rl[href^="LINK-"] .t{display:none}
+a.rl[href^="LINK-"] .p{display:inline;background:var(--ph);color:var(--ink);font-weight:400;padding:0 3px;border-radius:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.changelog{font-size:13px;color:var(--muted)}
+@media (max-width:700px){.page{padding:26px 18px;margin:0}table{font-size:13px}}
+@media print{body{background:#fff;font-size:10.5pt}.page{box-shadow:none;margin:0;padding:0;max-width:none;border-top:none}
+ th{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2,h3{break-after:avoid}tr{break-inside:avoid}@page{size:letter;margin:0.7in}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Enterprise Agent Registry: Registration Scope and Triggers</h1>
+<p class="meta"><strong>Author:</strong> Deborah S. Shifflett · <strong>Date:</strong> December 2026<br />
+<strong>Classification:</strong> Booz Allen Hamilton Internal</p>
+<hr />
+<h2>1. Purpose</h2>
+<p>AI agents are spreading fast across the enterprise. Many of them are personal assistants that people build for their own work. Others act inside business systems, serve whole teams, or handle client data. Registering every agent would bury the Registry in noise and slow people down. Registering too few would leave the firm unable to answer basic questions: what agents do we run, who owns them, and what can they touch?</p>
+<p>This document sets out which agents belong in the Enterprise Agent Registry and how much registration each needs. It is a fast screen: an agent's final controls and approval path come from its risk tier and autonomy level, as defined in the Registry Model's Risk and Decision Authority section. It is meant to be simple enough for any employee to apply in under a minute.</p>
+<h2>2. Guiding principle</h2>
+<blockquote>
+<p><strong>Scope by capability, not by builder.</strong> Personal assistants inside approved platforms are covered by platform inventory. An agent "graduates" to the Registry when it acts on its own, serves others, holds its own access, or touches sensitive data.</p>
+</blockquote>
+<p>Who built an agent, and which tool it was built in, do not decide whether it is registered. What the agent can do, and who depends on it, decide that.</p>
+<p><strong>Rule of thumb:</strong> <em>If it can act when you're not watching, act for someone other than you, or touch data you wouldn't share firm-wide, register it.</em></p>
+<h2>3. Key terms</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this document</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Agent</strong></td>
+<td>Software that uses AI to pursue a goal by planning and carrying out steps: calling tools, reading or writing data, or working with other agents. It has some degree of independence.</td>
+</tr>
+<tr>
+<td><strong>Personal assistant</strong></td>
+<td>An agent one person uses for their own work, starts themselves, and whose output they review before anyone relies on it. Personal assistants are not registered individually.</td>
+</tr>
+<tr>
+<td><strong>Personal-scope action</strong></td>
+<td>An action an agent takes only on its owner's own items (their own inbox, calendar, files or tasks), using only the owner's own permissions, that the owner can easily reverse. Examples: filing or flagging the owner's email, sorting their files, adding holds to their own calendar. Personal-scope actions do not by themselves make an agent A3 (Constrained).</td>
+</tr>
+<tr>
+<td><strong>Approved platform</strong></td>
+<td>An enterprise-sanctioned AI platform whose agents can be inventoried automatically. <em>[List to be confirmed, e.g., the firm's enterprise copilot and approved agent-building environments.]</em></td>
+</tr>
+<tr>
+<td><strong>Registry</strong></td>
+<td>The Enterprise Agent Registry: the system of record for digital labor, kept as a new class of configuration item within the existing Asset &amp; CMDB process.</td>
+</tr>
+<tr>
+<td><strong>Risk tier</strong></td>
+<td>Tier 1 Low to Tier 4 Critical. Describes the consequence if the agent is wrong (Registry Model).</td>
+</tr>
+<tr>
+<td><strong>Autonomy level</strong></td>
+<td>A1 Suggest, A2 Approval, A3 Constrained, A4 Autonomous. Describes operational freedom (Registry Model). The stricter of risk tier and autonomy level governs.</td>
+</tr>
+<tr>
+<td><strong>Owner</strong></td>
+<td>The named person accountable for an agent's purpose, access, behavior and retirement.</td>
+</tr>
+<tr>
+<td><strong>Sensitive data</strong></td>
+<td>Client data, controlled unclassified information (CUI), personal information, financial data, or any data above <em>[firm data-classification threshold, to be confirmed]</em>.</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Registration triggers</h2>
+<p>An agent must be registered if <strong>any</strong> of the following is true. Each trigger also points to the registration level it requires (see Section 5).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Trigger</th>
+<th>Ask yourself</th>
+<th>Examples</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td><strong>It runs without you</strong></td>
+<td>Does it run on a schedule, react to events, or keep working in the background?</td>
+<td>A daily digest agent; an agent that watches a mailbox and flags messages</td>
+<td>2 (3 if it also acts without per-action approval or in shared systems)</td>
+</tr>
+<tr>
+<td>T2</td>
+<td><strong>It serves other people</strong></td>
+<td>Do colleagues use it, or rely on what it produces?</td>
+<td>A team Q&amp;A agent; an agent that drafts the weekly status report for a program</td>
+<td>2 (3 if client-facing or external)</td>
+</tr>
+<tr>
+<td>T3</td>
+<td><strong>It acts, not just assists</strong></td>
+<td>Does it send, write, approve, update records or change settings, rather than give you a draft?</td>
+<td>Auto-filing your own email; updating shared tickets; sending email to others; changing configurations</td>
+<td>2 for personal-scope actions, with or without per-action approval; 3 for actions beyond your own items (shared systems, systems of record, messages to others) taken without per-action approval (A3–A4)</td>
+</tr>
+<tr>
+<td>T4</td>
+<td><strong>It has its own access</strong></td>
+<td>Does it use a service account, a stored token, or a connector beyond the platform defaults?</td>
+<td>An agent connected to a project database through an API key</td>
+<td>2 for non-sensitive internal sources; 3 for its own identity or service account</td>
+</tr>
+<tr>
+<td>T5</td>
+<td><strong>It touches sensitive data</strong></td>
+<td>Can it read or write client, CUI, personal or financial data?</td>
+<td>An agent that summarizes client deliverables or HR records</td>
+<td>3</td>
+</tr>
+<tr>
+<td>T6</td>
+<td><strong>It is chained to other agents or tools</strong></td>
+<td>Does it hand work to, or take work from, other agents as part of a workflow?</td>
+<td>An intake agent that triggers a provisioning agent</td>
+<td>3 (assess the whole workflow, not just this agent)</td>
+</tr>
+<tr>
+<td>T7</td>
+<td><strong>People make consequential decisions on its output</strong></td>
+<td>Do decisions about people, money, security, clients or delivery rest on what it produces?</td>
+<td>An agent that scores vendor proposals or flags security incidents</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>When more than one trigger applies, <strong>the highest level wins.</strong> The triggers screen for registration; once registered, the agent's risk tier and autonomy level set its controls, and the stricter of the two governs.</p>
+<h2>5. Three levels of registration</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Level 1: Covered by platform</strong></th>
+<th><strong>Level 2: Light self-registration</strong></th>
+<th><strong>Level 3: Full registration and review</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Applies to</strong></td>
+<td>Personal assistants that meet none of the triggers. They are left out of individual registration; the platform is registered and risk-tiered as a whole.</td>
+<td>Agents meeting only Level 2 triggers, at risk Tier 1 (Low) and autonomy A1–A2. Agents limited to personal-scope actions stay at Level 2 even without per-action approval.</td>
+<td>Agents meeting any Level 3 trigger, or at risk Tier 2–4, or at autonomy A3–A4</td>
+</tr>
+<tr>
+<td><strong>What's required</strong></td>
+<td>Nothing from the individual. The platform is registered once, and its admin inventory discovers individual agents automatically.</td>
+<td>Core fields: owner, purpose, users, data and connectors, risk tier, autonomy level (plus platform and review date, filled in automatically where possible)</td>
+<td>The full Registry record, as set out in the Registry Model's Registry Record Design, including a safety case</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td>None</td>
+<td>The approved delegated path for Tier 1: business owner plus technical and cyber review. Approved patterns can clear within days.</td>
+<td>The minimum decision authority for the agent's risk tier, per the Registry Model's Risk and Decision Authority table</td>
+</tr>
+<tr>
+<td><strong>Related controls</strong></td>
+<td>Platform-level policies</td>
+<td>Tier 1 controls: named owner, basic safety case, approved sources, human review, logging, rapid disablement</td>
+<td>Controls for the agent's risk tier and autonomy level, plus agent identity, workflow-level risk assessment and scorecard measures</td>
+</tr>
+<tr>
+<td><strong>Effort for the owner</strong></td>
+<td>None</td>
+<td>Minutes</td>
+<td>Proportionate to risk</td>
+</tr>
+<tr>
+<td><strong>Review cadence</strong></td>
+<td>Platform owner's cycle</td>
+<td>Annual, or when the agent changes</td>
+<td>Set at approval, at least every six months <em>[to be confirmed]</em></td>
+</tr>
+</tbody>
+</table>
+<h2>6. Identity requirements by level</h2>
+<p>Every agent's actions must be traceable to an accountable owner. How it gets its access depends on its level.</p>
+<table>
+<thead>
+<tr>
+<th>Applies to</th>
+<th>Identity requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>All agents</strong></td>
+<td>No shared credentials (one account used by several people or agents). No stored human logins (an agent holding a person's password or a long-lived token and using it with no one present).</td>
+</tr>
+<tr>
+<td><strong>Level 1 and Level 2</strong> (personal assistants, personal-scope actions, risk Tier 1 at autonomy A1–A2)</td>
+<td>Delegated access through an approved platform is acceptable: the agent acts on its owner's behalf, within the owner's permissions, with access that is scoped, logged as the agent acting for the owner, and revocable.</td>
+</tr>
+<tr>
+<td><strong>Level 3</strong> (risk Tier 2–4, or autonomy A3–A4)</td>
+<td>The agent has its own distinct identity, with least-privilege access, delegated authority that never exceeds its human sponsor's, a full action log, and instant revocation.</td>
+</tr>
+</tbody>
+</table>
+<p>This aligns with the direction of NIST's National Cybersecurity Center of Excellence project on software and AI agent identity, which applies existing identity standards to agents rather than creating a separate identity stack.</p>
+<h2>7. Quick decision guide</h2>
+<p>Work through these questions in order and stop at the first "yes."</p>
+<ol>
+<li>Does it touch sensitive data, use its own identity or service account, act in shared systems or systems of record, act beyond your own items without per-action human approval, face clients or outside parties, chain with other agents, or inform consequential decisions? → <strong>Level 3</strong></li>
+<li>Does it run without you, serve other people, take personal-scope actions on your own items, or use a connector beyond the platform defaults? → <strong>Level 2</strong></li>
+<li>None of the above, and it runs in an approved platform? → <strong>Level 1</strong>: no action needed.</li>
+<li>None of the above, but it runs <strong>outside</strong> an approved platform? → <strong>Level 2</strong> at minimum, so that it is visible.</li>
+</ol>
+<h2>8. Graduation, change and retirement</h2>
+<ul>
+<li><strong>Graduation:</strong> when an agent gains a new capability (a new connector, more users, the ability to act, a schedule), its owner re-checks the triggers. If the level rises, the owner updates the registration before the new capability goes live.</li>
+<li><strong>Change of owner:</strong> if the owner leaves or changes roles, a new owner must be named, or the agent is suspended.</li>
+<li><strong>Retirement:</strong> agents that are no longer used are retired in the Registry and their access is revoked. Unused credentials are one of the largest sources of agent risk.</li>
+</ul>
+<h2>9. Worked examples</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Triggers</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An analyst uses the enterprise copilot to draft emails and summarize documents they already have access to</td>
+<td>None</td>
+<td>1</td>
+</tr>
+<tr>
+<td>The same analyst schedules the assistant to produce a Monday summary of their own inbox</td>
+<td>T1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>The analyst lets the assistant file and flag their own email automatically</td>
+<td>T1, T3 (personal scope)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>A program manager shares a status-report agent with the program team</td>
+<td>T2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>A team builds an agent that reads a client's deliverables and drafts responses</td>
+<td>T2, T5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>IT operations deploys an agent that resets passwords using a service account</td>
+<td>T3, T4</td>
+<td>3 (A3 Constrained; privileged access)</td>
+</tr>
+<tr>
+<td>An intake agent passes requests to a separate provisioning agent</td>
+<td>T3, T6</td>
+<td>3, assessed at the workflow level</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Roles</h2>
+<ul>
+<li><strong>Agent owner:</strong> applies the triggers, completes the registration, keeps it current, and retires the agent when it is no longer needed.</li>
+<li><strong>Platform owner:</strong> keeps the platform registered, provides automated inventory of agents built on it, and enforces platform-level policies.</li>
+<li><strong>Registry (Asset &amp; CMDB) owner:</strong> maintains the Registry as a class of configuration item, its data quality, and its links to the identity and cost systems.</li>
+<li><strong>Governing board:</strong> owns this scope policy, sets the approved patterns for the Tier 1 delegated path, and oversees Level 3 decisions according to the Registry Model's decision authorities.</li>
+</ul>
+<h2>11. Open questions for refinement</h2>
+<ul>
+<li>Which platforms are designated "approved," and can each provide automated agent inventory?</li>
+<li>Which firm data-classification level marks the line for "sensitive data"?</li>
+<li>Is a cost threshold needed as an additional Level 3 trigger?</li>
+<li>How are agents embedded in third-party SaaS products, which the firm did not build, registered and owned?</li>
+</ul>
+</div>
+</body>
+</html>
