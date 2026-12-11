@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Risk Assessment Wizard (Proof of Concept)</title>
+<style>
+  :root{--navy:#0b1f3a;--ink:#1d2433;--muted:#5b6475;--rule:#d9dee7;--bg:#f4f6f9;
+    --accent:#9cc42a;--accent-soft:#f3f8e4;--blue:#2f6db5;--blue-soft:#eef4fb;
+    --t1:#2e7d32;--t2:#b26a00;--t3:#c2410c;--t4:#b3261e;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter","Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:24px auto;padding:0 16px}
+  header{background:var(--navy);color:#fff;border-radius:8px 8px 0 0;padding:22px 26px}
+  header .cls{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b9c4d6}
+  header h1{margin:6px 0 4px;font-size:24px;line-height:1.2}
+  header p{margin:0;color:#d5dcea;font-size:14px}
+  .tabs{display:flex;background:#fff;border-bottom:1px solid var(--rule)}
+  .tab{flex:1;padding:14px 10px;border:0;background:none;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
+  .tab.on{color:var(--navy);border-bottom-color:var(--accent)}
+  .card{background:#fff;padding:24px 26px;border-radius:0 0 8px 8px;box-shadow:0 1px 3px rgba(11,31,58,.08)}
+  .intro{background:var(--blue-soft);border-left:4px solid var(--blue);padding:10px 14px;font-size:14px;margin-bottom:18px}
+  .progress{display:flex;gap:6px;margin-bottom:18px}
+  .progress div{flex:1;height:6px;border-radius:3px;background:var(--rule)}
+  .progress div.done{background:var(--accent)}
+  .steplabel{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  h2{font-size:19px;color:var(--navy);margin:4px 0 6px}
+  h3{font-size:15px;color:var(--navy);margin:18px 0 6px}
+  .help{color:var(--muted);font-size:14px;margin:0 0 12px}
+  label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+  label.f small{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=number],select,textarea{width:100%;padding:9px 10px;border:1px solid #c3cad6;border-radius:6px;font:inherit;background:#fff}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .q{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin:12px 0}
+  .q .qt{font-weight:600;color:var(--navy);margin-bottom:6px}
+  .q .qt small{font-weight:400;color:var(--muted)}
+  .opt{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px;cursor:pointer}
+  .opt input{margin-top:3px}
+  .opt span small{display:block;color:var(--muted)}
+  .btns{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+  button.p,button.s{font:inherit;font-weight:600;padding:10px 18px;border-radius:6px;cursor:pointer}
+  button.p{background:var(--navy);color:#fff;border:1px solid var(--navy)}
+  button.s{background:#fff;color:var(--navy);border:1px solid #c3cad6}
+  button.link{background:none;border:0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;padding:0}
+  .err{color:var(--t4);font-size:14px;margin-top:10px;min-height:1em}
+  .hidden{display:none}
+  .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+  .badge{border-radius:8px;padding:12px;border:1px solid var(--rule)}
+  .badge .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .badge .v{font-size:20px;font-weight:800}
+  .T1{color:var(--t1)} .T2{color:var(--t2)} .T3{color:var(--t3)} .T4{color:var(--t4)}
+  .bg1{background:#e6f4ea} .bg2{background:#fff3e0} .bg3{background:#ffedd5} .bg4{background:#fdecea}
+  ul.tight{margin:6px 0;padding-left:20px} ul.tight li{margin-bottom:4px}
+  .flag{background:#fdecea;border-left:3px solid var(--t4);padding:8px 12px;margin:6px 0;font-size:14px}
+  .info{background:var(--accent-soft);border-left:3px solid var(--accent);padding:8px 12px;margin:6px 0;font-size:14px}
+  table.t{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+  table.t th{background:var(--navy);color:#fff;text-align:left;padding:7px 9px;font-weight:600;vertical-align:top}
+  table.t td{padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+  .note{font-size:12.5px;color:var(--muted);margin-top:12px}
+  footer{font-size:12px;color:var(--muted);text-align:center;margin:14px 0 30px}
+  @media(max-width:640px){.grid2,.badges{grid-template-columns:1fr}.card{padding:18px}}
+  @media print{body{background:#fff}.tabs,.btns,.intro,.progress,footer{display:none}.card{box-shadow:none}.wrap{margin:0;max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="cls">Booz Allen Hamilton Internal · Proof of concept · Draft v0.1</div>
+    <h1>Agent Risk Assessment Wizard</h1>
+    <p>Assess an agent or agentic workflow, get its risk tier, autonomy level, required controls and approval path.</p>
+  </header>
+  <div class="tabs">
+    <button class="tab on" data-tab="wiz">1 · Assess an agent</button>
+    <button class="tab" data-tab="how">2 · How it works and automation</button>
+  </div>
+
+  <!-- ================= WIZARD ================= -->
+  <div class="card" id="wiz">
+    <div class="intro">Answer for the <b>whole workflow</b>, not just one agent: if agents or tools hand work to each other, risk accumulates across the chain. Nothing you enter leaves this page.
+      <br><button class="link" id="loadEx">Load an example (service desk access-request agent) →</button></div>
+    <div class="progress" id="prog"><div></div><div></div><div></div><div></div><div></div></div>
+
+    <section class="step" data-step="1">
+      <div class="steplabel">Step 1 of 5</div>
+      <h2>Describe the agent or workflow</h2>
+      <div class="grid2">
+        <div><label class="f">Agent or workflow name</label><input type="text" id="f_name" placeholder="e.g., Access request assistant"></div>
+        <div><label class="f">Agent owner</label><input type="text" id="f_owner" placeholder="Accountable person"></div>
+        <div><label class="f">Platform</label><input type="text" id="f_platform" placeholder="e.g., enterprise copilot, agent platform"></div>
+        <div><label class="f">Registry ID <small>(if registered)</small></label><input type="text" id="f_id" placeholder="e.g., AGT-0042"></div>
+      </div>
+      <label class="f">What does it do, and for whom?</label>
+      <textarea id="f_purpose" rows="2" placeholder="One or two sentences"></textarea>
+      <div class="q"><div class="qt">How many agents or tools are chained in this workflow?</div>
+        <label class="opt"><input type="radio" name="chain" value="1"><span>One agent, working alone</span></label>
+        <label class="opt"><input type="radio" name="chain" value="2"><span>One agent calling several tools or systems</span></label>
+        <label class="opt"><input type="radio" name="chain" value="3"><span>Several agents handing work to each other</span></label>
+      </div>
+    </section>
+
+    <section class="step hidden" data-step="2">
+      <div class="steplabel">Step 2 of 5</div>
+      <h2>Consequence: what happens if it is wrong?</h2>
+      <p class="help">These answers set the <b>risk tier</b>. The highest answer wins.</p>
+      <div class="q"><div class="qt">What data can it read or write? <small>(tick all that apply)</small></div>
+        <label class="opt"><input type="checkbox" name="data" value="public"><span>Public or non-sensitive internal information</span></label>
+        <label class="opt"><input type="checkbox" name="data" value="sensitive"><span>Sensitive internal data<small>HR, legal, security configurations, personal information</small></span></label>
+        <label class="opt"><input type="checkbox" name="data" value="client"><span>Client data</span></label>
+        <label class="opt"><input type="checkbox" name="data" value="cui"><span>Controlled Unclassified Information (CUI) or Federal Contract Information (FCI)</span></label>
+        <label class="opt"><input type="checkbox" name="data" value="pci"><span>Payment card data</span></label>
+        <label class="opt"><input type="checkbox" name="data" value="fin"><span>Financial or regulated records</span></label>
+      </div>
+      <div class="q"><div class="qt">What is the most consequential thing it can do?</div>
+        <label class="opt"><input type="radio" name="act" value="1"><span>Read, summarize or draft only<small>A person acts on the output</small></span></label>
+        <label class="opt"><input type="radio" name="act" value="1p"><span>Change items in its owner's own workspace<small>The owner's own inbox, calendar, files or tasks</small></span></label>
+        <label class="opt"><input type="radio" name="act" value="2"><span>Write to shared systems or send messages to other people</span></label>
+        <label class="opt"><input type="radio" name="act" value="3"><span>Make production changes, use privileged access, or take actions with financial or regulatory effect</span></label>
+        <label class="opt"><input type="radio" name="act" value="4"><span>Exercise broad autonomous authority over security, customer, financial or personnel matters</span></label>
+      </div>
+      <div class="q"><div class="qt">If it gets something wrong, can the result be undone?</div>
+        <label class="opt"><input type="radio" name="rev" value="0"><span>Easily undone</span></label>
+        <label class="opt"><input type="radio" name="rev" value="1"><span>Undone with effort</span></label>
+        <label class="opt"><input type="radio" name="rev" value="2"><span>Cannot be undone<small>For example, data sent outside the firm, a payment made, a record deleted</small></span></label>
+      </div>
+      <div class="q"><div class="qt">How far can its actions reach?</div>
+        <label class="opt"><input type="radio" name="reach" value="user"><span>One person</span></label>
+        <label class="opt"><input type="radio" name="reach" value="team"><span>One team</span></label>
+        <label class="opt"><input type="radio" name="reach" value="ext"><span>Clients, vendors or the public</span></label>
+        <label class="opt"><input type="radio" name="reach" value="multi"><span>Many systems or the whole enterprise</span></label>
+      </div>
+    </section>
+
+    <section class="step hidden" data-step="3">
+      <div class="steplabel">Step 3 of 5</div>
+      <h2>Autonomy: how much can it do without a person?</h2>
+      <p class="help">This sets the <b>autonomy level</b>. The stricter of risk tier and autonomy level governs.</p>
+      <div class="q">
+        <label class="opt"><input type="radio" name="aut" value="1"><span><b>A1 · Suggest</b><small>Recommends or drafts; a human decides whether to act</small></span></label>
+        <label class="opt"><input type="radio" name="aut" value="2"><span><b>A2 · Approval</b><small>Prepares an action and carries it out only after a person approves each one</small></span></label>
+        <label class="opt"><input type="radio" name="aut" value="3"><span><b>A3 · Constrained</b><small>Acts within set limits; people handle exceptions</small></span></label>
+        <label class="opt"><input type="radio" name="aut" value="4"><span><b>A4 · Autonomous</b><small>Acts without routine human approval within its domain</small></span></label>
+      </div>
+      <label class="opt" style="margin-top:8px"><input type="checkbox" id="personal"><span>Its actions are limited to the owner's own items, using the owner's permissions, and are easy to undo<small>Personal-scope actions, as defined in Registration Scope and Triggers</small></span></label>
+    </section>
+
+    <section class="step hidden" data-step="4">
+      <div class="steplabel">Step 4 of 5</div>
+      <h2>Exposure: how could it be attacked or misused?</h2>
+      <p class="help">These answers add controls. The first three together are the most dangerous combination.</p>
+      <div class="q">
+        <label class="opt"><input type="checkbox" name="exp" value="untrusted"><span>It reads content from outside the firm or from untrusted sources<small>Inbound email, web pages, uploaded files, tickets from external users</small></span></label>
+        <label class="opt"><input type="checkbox" name="exp" value="sensread"><span>It can read sensitive, client, CUI or payment data</span></label>
+        <label class="opt"><input type="checkbox" name="exp" value="outbound"><span>It can send or write information outside the firm<small>Email, web requests, uploads, external APIs</small></span></label>
+        <label class="opt"><input type="checkbox" name="exp" value="mcp"><span>It connects to external tools or MCP servers</span></label>
+        <label class="opt"><input type="checkbox" name="exp" value="memory"><span>It keeps memory across sessions</span></label>
+        <label class="opt"><input type="checkbox" name="exp" value="code"><span>It can write or run code</span></label>
+        <label class="opt"><input type="checkbox" name="exp" value="a2a"><span>It exchanges work with agents outside the firm</span></label>
+      </div>
+    </section>
+
+    <section class="step hidden" data-step="5">
+      <div class="steplabel">Step 5 of 5</div>
+      <h2>Assessment result</h2>
+      <div id="result"></div>
+    </section>
+
+    <div class="err" id="err"></div>
+    <div class="btns">
+      <button class="s" id="back">← Back</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="s hidden" id="csv">Export CSV</button>
+        <button class="s hidden" id="print">Print</button>
+        <button class="p" id="next">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <div class="card hidden" id="how">
+    <h2>How the framework works</h2>
+    <p>The wizard applies the Enterprise Agent Registry and Execution Model: a <b>risk tier</b> for consequence and an <b>autonomy level</b> for operational freedom, with the stricter of the two governing. It adds two things specific to security: workflow-level assessment, because risk accumulates when agents and tools are chained, and exposure analysis based on the OWASP Top 10 for Agentic Applications.</p>
+    <h3>Rules that set the risk tier (highest answer wins)</h3>
+    <table class="t">
+      <tr><th>Factor</th><th>Tier 1 · Low</th><th>Tier 2 · Moderate</th><th>Tier 3 · High</th><th>Tier 4 · Critical</th></tr>
+      <tr><td>Data</td><td>Public or non-sensitive internal</td><td>Sensitive internal, personal information</td><td>Client, CUI/FCI, payment card, financial or regulated</td><td>—</td></tr>
+      <tr><td>Action</td><td>Read, draft; owner's own workspace</td><td>Write to shared systems; message others</td><td>Production change, privileged access, financial or regulatory effect</td><td>Broad autonomous authority over security, customer, financial or personnel matters</td></tr>
+      <tr><td>Reach</td><td>One person or team</td><td>Clients, vendors or public</td><td>Many systems or enterprise-wide</td><td>—</td></tr>
+      <tr><td>Reversibility</td><td>Easily undone</td><td>Undone with effort: at least Tier 2</td><td colspan="2">Cannot be undone: one tier higher than otherwise (maximum Tier 4)</td></tr>
+      <tr><td>Exposure</td><td colspan="2">—</td><td colspan="2">Reads untrusted content <i>and</i> reads sensitive data <i>and</i> can send outside the firm: at least Tier 3</td></tr>
+    </table>
+    <h3>How autonomy maps to the approval path (proposed)</h3>
+    <table class="t">
+      <tr><th>Autonomy level</th><th>Treated as at least</th><th>Why</th></tr>
+      <tr><td>A1 Suggest, A2 Approval</td><td>Tier 1</td><td>A person decides or approves every action</td></tr>
+      <tr><td>A3 Constrained</td><td>Tier 3</td><td>Requires tool gateway, policy-as-code, thresholds, monitoring and kill switch. Personal-scope agents are the exception and stay at their risk tier</td></tr>
+      <tr><td>A4 Autonomous</td><td>Tier 4</td><td>Executive or enterprise risk authority accepts residual risk</td></tr>
+    </table>
+    <p class="note">The tier descriptions, controls and decision authorities come from the Registry Model's Risk and Decision Authority tables. The rules above are a proposed draft for Cyber Risk to calibrate.</p>
+
+    <h2 style="margin-top:26px">Connecting it to real data, so it runs on its own</h2>
+    <p>Every answer in the wizard can eventually be read from systems the firm already runs, so the assessment becomes continuous rather than a one-time form.</p>
+    <table class="t">
+      <tr><th>Wizard question</th><th>Where the answer can come from</th></tr>
+      <tr><td>Agent, owner, platform</td><td>Enterprise Agent Registry (CMDB record)</td></tr>
+      <tr><td>Chaining and reach</td><td>CMDB relationships; agent platform workflow definitions</td></tr>
+      <tr><td>Data it can read or write</td><td>Sensitivity labels on the data sources the agent's identity can access (data classification and DLP tooling)</td></tr>
+      <tr><td>Most consequential action</td><td>The agent identity's permissions in identity and access management; tool permissions in the gateway</td></tr>
+      <tr><td>Autonomy level</td><td>Approval settings in the agent platform; policy rules in the gateway</td></tr>
+      <tr><td>Exposure</td><td>Gateway and MCP configuration (external tools, outbound destinations); platform settings for memory and code execution; inbound channels</td></tr>
+    </table>
+    <h3>How it would run automatically</h3>
+    <ol>
+      <li><b>On registration:</b> the Registry triggers an assessment, pre-filled from the sources above; the owner confirms or corrects the answers.</li>
+      <li><b>On change:</b> any change to the agent's permissions, connectors, data labels or autonomy settings re-runs the assessment.</li>
+      <li><b>On drift:</b> if the computed tier is higher than the approved tier, the agent owner and Cyber Risk are alerted, and the agent is held to its approved scope until re-approved.</li>
+      <li><b>On schedule:</b> every agent is reassessed at its review date, and the result is written back to its Registry record.</li>
+    </ol>
+    <p class="note">Outputs feed the Digital Labor Scorecard (governance measures) and give Cyber Compliance assessment evidence for agents in CUI and PCI scope.</p>
+  </div>
+
+  <footer>Proof of concept: illustrative rules for discussion; no data is stored or sent.</footer>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const val=n=>{const r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:null};
+  const vals=n=>[...document.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>x.value);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+    $('wiz').classList.toggle('hidden',t.dataset.tab!=='wiz');$('how').classList.toggle('hidden',t.dataset.tab!=='how');
+  }));
+
+  const TIER={1:'Tier 1 · Low',2:'Tier 2 · Moderate',3:'Tier 3 · High',4:'Tier 4 · Critical'};
+  const AUT={1:'A1 · Suggest',2:'A2 · Approval',3:'A3 · Constrained',4:'A4 · Autonomous'};
+  const AUTH={
+    1:'Business owner plus technical and cyber review, using the approved delegated path',
+    2:'Business owner and Cyber Risk Owner; formal approval by the designated review authority',
+    3:'Executive business authority plus Cyber Risk Owner and the designated enterprise governance authority',
+    4:'Executive risk committee or equivalent enterprise authority; no production use without explicit executive-level acceptance'};
+  const CTRL={
+    1:['Registration with a named owner','Basic safety case','Approved data sources only','Human review of outputs','Logging','Rapid disablement'],
+    2:['Documented residual-risk acceptance','Stronger testing, including prompt-injection tests','Human oversight','Monitoring','Incident playbook','Approved connectors only'],
+    3:['Deterministic policy-as-code','Tool gateway for all tool calls','Least-privilege access','Tamper-resistant logs','Anomaly detection','Tested kill switch','Enhanced safety case','Red Team test before launch'],
+    4:['Dual authorization where applicable','Continuous monitoring','Independent testing','Formal escalation','Rehearsed recovery']};
+  const AUTCTRL={
+    1:'Read-only or no-tool use where possible',
+    2:'Approval record for each action, bounded permissions, validated outputs and a clear reject path',
+    3:'Tool gateway, policy-as-code, thresholds, monitoring and kill switch are mandatory',
+    4:'Rare exception: demonstrated maturity at prior levels and enhanced oversight'};
+  const REVIEW={1:'Every 12 months',2:'Every 6 months',3:'Every 3 months',4:'Every 3 months, with continuous monitoring'};
+
+  let step=1,R=null;
+  function render(){
+    document.querySelectorAll('.step').forEach(s=>s.classList.toggle('hidden',+s.dataset.step!==step));
+    document.querySelectorAll('#prog div').forEach((d,i)=>d.classList.toggle('done',i<step));
+    $('back').style.visibility=step===1?'hidden':'visible';
+    $('next').textContent=step===4?'Assess':step===5?'Start over':'Next →';
+    ['csv','print'].forEach(id=>$(id).classList.toggle('hidden',step!==5));
+    $('err').textContent='';window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function validate(){
+    if(step===1&&(!$('f_name').value.trim()||!val('chain')))return 'Add a name and say how many agents or tools are chained.';
+    if(step===2&&(!vals('data').length||!val('act')||!val('rev')||!val('reach')))return 'Answer all four questions.';
+    if(step===3&&!val('aut'))return 'Choose an autonomy level.';
+    return '';
+  }
+  $('next').addEventListener('click',()=>{
+    if(step===5){location.reload();return;}
+    const e=validate();if(e){$('err').textContent=e;return;}
+    if(step===4){R=assess();show();}
+    step++;render();
+  });
+  $('back').addEventListener('click',()=>{if(step>1){step--;render();}});
+
+  function assess(){
+    const why=[],flags=[],extra=[];
+    let tier=1;
+    const bump=(t,reason)=>{if(t>tier){tier=t;}why.push([t,reason]);};
+    const data=vals('data');
+    if(data.includes('sensitive'))bump(2,'Reads or writes sensitive internal data');
+    ['client','cui','pci','fin'].forEach(d=>{if(data.includes(d))bump(3,{client:'Handles client data',cui:'Handles CUI or FCI',pci:'Handles payment card data',fin:'Handles financial or regulated records'}[d]);});
+    const act=val('act'),actT=act==='1p'?1:+act;
+    if(actT>1)bump(actT,{2:'Writes to shared systems or messages others',3:'Can make production changes, use privileged access or take actions with financial or regulatory effect',4:'Has broad autonomous authority over high-consequence matters'}[actT]);
+    const reach=val('reach');
+    if(reach==='ext')bump(2,'Actions reach clients, vendors or the public');
+    if(reach==='multi')bump(3,'Actions reach many systems or the whole enterprise');
+    const rev=+val('rev');
+    if(rev===1)bump(2,'Errors can only be undone with effort');
+    const exp=vals('exp');
+    const trio=['untrusted','sensread','outbound'].every(x=>exp.includes(x));
+    if(trio){bump(3,'Reads untrusted content, reads sensitive data and can send outside the firm');
+      flags.push('High exposure to prompt-injection data theft: an attacker can plant instructions in content the agent reads and have it send sensitive data out. Break the combination if possible, for example by removing outbound sending or separating untrusted inputs.');}
+    if(rev===2&&tier<4){tier++;why.push([tier,'Errors cannot be undone, so the tier is raised one level']);}
+    const chain=+val('chain');
+    if(chain===3)extra.push('Several agents hand work to each other: confirm the answers describe the whole workflow, and assess each handoff for privilege escalation.');
+    const aut=+val('aut'),personal=$('personal').checked;
+    let autT={1:1,2:1,3:3,4:4}[aut];
+    if(aut===3&&personal&&actT<=1){autT=1;extra.push('A3 with personal-scope actions only: autonomy does not raise the approval path.');}
+    const gov=Math.max(tier,autT);
+    // controls
+    const controls=[];for(let t=1;t<=gov;t++)CTRL[t].forEach(c=>controls.push(c));
+    const exCtrl=[];
+    if(exp.includes('untrusted'))exCtrl.push('Treat all outside content as data, never as instructions: input isolation, content filtering and prompt-injection testing');
+    if(exp.includes('outbound'))exCtrl.push('Allow-list outbound destinations and apply data loss prevention to agent output');
+    if(exp.includes('mcp'))exCtrl.push('Use only approved MCP servers and tools through the gateway; pin versions and review tool descriptions');
+    if(exp.includes('memory'))exCtrl.push('Protect and review persistent memory; be able to inspect and wipe it');
+    if(exp.includes('code'))exCtrl.push('Run generated code in a sandbox with no standing credentials');
+    if(exp.includes('a2a'))exCtrl.push('Authenticate external agents and limit what they can ask this agent to do');
+    const identity=gov>=2?'Its own distinct identity: least privilege, authority no greater than its sponsor, full action log, instant revocation':'Delegated access through an approved platform is acceptable; no shared credentials or stored human logins';
+    const reg=gov>=2?'Level 3: full Registry record and review':'Level 2: core Registry fields and the Tier 1 delegated path';
+    if(data.includes('cui'))flags.push('In CMMC / NIST SP 800-171 assessment scope. Apply the agent scoping rules and include the agent in the System Security Plan and SPRS self-assessment.');
+    if(data.includes('pci'))flags.push('In PCI DSS scope as a system component of, or connected to, the cardholder data environment.');
+    return{name:$('f_name').value.trim(),owner:$('f_owner').value.trim(),platform:$('f_platform').value.trim(),id:$('f_id').value.trim(),purpose:$('f_purpose').value.trim(),
+      tier,aut,gov,why,flags,extra,controls,exCtrl,identity,reg,authority:AUTH[gov],review:REVIEW[gov],autCtrl:AUTCTRL[aut],
+      date:(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})()};
+  }
+  function show(){
+    $('result').innerHTML=`
+      <p class="help"><b>${esc(R.name)}</b>${R.owner?' · Owner: '+esc(R.owner):''}${R.id?' · '+esc(R.id):''} · Assessed ${R.date}</p>
+      <div class="badges">
+        <div class="badge bg${R.tier}"><div class="l">Risk tier</div><div class="v T${R.tier}">${TIER[R.tier]}</div></div>
+        <div class="badge"><div class="l">Autonomy level</div><div class="v" style="color:var(--navy)">${AUT[R.aut]}</div></div>
+        <div class="badge bg${R.gov}"><div class="l">Governs approval as</div><div class="v T${R.gov}">${TIER[R.gov]}</div></div>
+      </div>
+      ${R.flags.map(f=>`<div class="flag">${esc(f)}</div>`).join('')}
+      ${R.extra.map(f=>`<div class="info">${esc(f)}</div>`).join('')}
+      <h3>Why</h3>
+      <ul class="tight">${R.why.length?R.why.map(w=>`<li>${esc(w[1])} <span class="T${w[0]}">(Tier ${w[0]})</span></li>`).join(''):'<li>No factor above Tier 1</li>'}
+        ${R.gov>R.tier?`<li>Autonomy level ${AUT[R.aut]} sets a stricter approval path than the risk tier</li>`:''}</ul>
+      <h3>Who approves</h3><p>${esc(R.authority)}</p>
+      <h3>Required controls</h3>
+      <ul class="tight">${R.controls.map(c=>`<li>${esc(c)}</li>`).join('')}<li>Autonomy posture: ${esc(R.autCtrl)}</li></ul>
+      ${R.exCtrl.length?`<h3>Controls for this agent's exposure</h3><ul class="tight">${R.exCtrl.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}
+      <h3>Identity</h3><p>${esc(R.identity)}</p>
+      <h3>Registration</h3><p>${esc(R.reg)}</p>
+      <h3>Reassess</h3><p>${esc(R.review)}, and whenever its permissions, connectors, data or autonomy change.</p>
+      <p class="note">Proposed rules for discussion. Final tier thresholds and approval bodies to be confirmed by Enterprise Cybersecurity and the applicable governance authority.</p>`;
+  }
+  $('print').addEventListener('click',()=>window.print());
+  $('csv').addEventListener('click',()=>{
+    const rows=[['Field','Value'],['Agent or workflow',R.name],['Owner',R.owner],['Registry ID',R.id],['Platform',R.platform],['Purpose',R.purpose],['Assessed',R.date],
+      ['Risk tier',TIER[R.tier]],['Autonomy level',AUT[R.aut]],['Governs approval as',TIER[R.gov]],['Approval authority',R.authority],
+      ['Reasons',R.why.map(w=>w[1]).join('; ')],['Flags',R.flags.concat(R.extra).join(' | ')],['Required controls',R.controls.join('; ')],
+      ['Exposure controls',R.exCtrl.join('; ')],['Identity',R.identity],['Registration',R.reg],['Reassess',R.review]];
+    const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+    a.download='agent-risk-assessment-'+(R.name||'agent').replace(/[^A-Za-z0-9]+/g,'-').slice(0,40)+'.csv';document.body.appendChild(a);a.click();a.remove();
+  });
+  $('loadEx').addEventListener('click',()=>{
+    $('f_name').value='Access request assistant (IT service desk)';$('f_owner').value='Service desk lead';$('f_platform').value='Enterprise agent platform';$('f_id').value='AGT-0042';
+    $('f_purpose').value='Reads incoming access-request tickets, checks entitlement policy and grants standard application access.';
+    const set=(n,v)=>{const el=document.querySelector('input[name="'+n+'"][value="'+v+'"]');if(el)el.checked=true;};
+    set('chain','2');['sensitive'].forEach(v=>set('data',v));set('act','3');set('rev','1');set('reach','team');set('aut','3');
+    ['untrusted','sensread','mcp'].forEach(v=>set('exp',v));
+    step=2;render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
